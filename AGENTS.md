@@ -18,7 +18,7 @@
 
 ## Essential Commands
 
-There are **no custom mix aliases**; there is no `precommit` alias. The quality gate is what CI runs.
+The only mix alias is `precommit`, which runs the quality gate in the test env. It mirrors CI; keep the two in step.
 
 ```bash
 # Setup
@@ -30,7 +30,10 @@ mix test --warnings-as-errors --cover --include slow   # exactly what CI runs
 mix test test/hammer/mnesia_test.exs
 mix test test/hammer/mnesia_test.exs:12   # single line
 
-# Quality gate (run all before committing; mirrors CI)
+# Quality gate: run before committing (mirrors CI, tests with --include slow)
+mix precommit
+
+# The same checks one at a time
 mix compile --warnings-as-errors
 mix credo --strict --format=oneline
 mix format --check-formatted
@@ -212,7 +215,7 @@ claude plugin install code-review@claude-plugins-official
 ## Claude Code Notes
 
 - This is an Elixir library, not a Phoenix app. Skip the Phoenix/Ecto/LiveView guidance from the scaffold skills; the `elixir-scaffold` skill (Mix Library flavour) is only useful as a style reference.
-- There is no `mix precommit`. Use the quality gate listed under "Essential Commands" in AGENTS.md before declaring work done (`superpowers:verification-before-completion`).
+- Run `mix precommit` (the quality gate under "Essential Commands") before declaring work done (`superpowers:verification-before-completion`).
 - Use `superpowers:test-driven-development` for backend changes and `code-review` before opening a PR.
 - `/Users/manu/Projects/hammer` is the upstream Hammer core and is a read-only reference.
 - Do not tag, publish to Hex, or commit unless explicitly asked.

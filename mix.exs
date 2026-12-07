@@ -14,6 +14,7 @@ defmodule Hammer.Backend.Mnesia.MixProject do
       homepage_url: "https://github.com/ExHammer/hammer-backend-mnesia",
       docs: docs(),
       deps: deps(),
+      aliases: aliases(),
       package: package(),
       test_coverage: [summary: [threshold: 85]]
     ]
@@ -34,11 +35,28 @@ defmodule Hammer.Backend.Mnesia.MixProject do
     ]
   end
 
+  def cli do
+    [preferred_envs: [precommit: :test]]
+  end
+
+  # `mix precommit` runs the same checks as CI.
+  defp aliases do
+    [
+      precommit: [
+        "deps.unlock --check-unused",
+        "compile --warnings-as-errors",
+        "format --check-formatted",
+        "credo --strict",
+        "test --warnings-as-errors --cover --include slow"
+      ]
+    ]
+  end
+
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
       {:benchee, "~> 1.2", only: :bench},
-      {:credo, "~> 1.7", only: [:dev, :test]},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
       {:ex_doc, "~> 0.35", only: :dev},
       {:hammer, "~> 7.0"}
