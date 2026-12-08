@@ -16,6 +16,7 @@ defmodule Hammer.Backend.Mnesia.MixProject do
       deps: deps(),
       aliases: aliases(),
       package: package(),
+      hex: hex(),
       test_coverage: [summary: [threshold: 85]]
     ]
   end
@@ -62,6 +63,13 @@ defmodule Hammer.Backend.Mnesia.MixProject do
       {:ex_doc, "~> 0.35", only: :dev},
       {:hammer, "~> 7.0"}
     ]
+  end
+
+  # Supply-chain hardening: ignore Hex releases younger than 7 days when resolving
+  # deps (needs Hex >= 2.6.0). Does not apply to installs from mix.lock.
+  # Urgent fix: HEX_COOLDOWN=0d mix deps.update <pkg>
+  defp hex do
+    [cooldown: "7d"]
   end
 
   defp package do

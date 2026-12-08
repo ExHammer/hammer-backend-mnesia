@@ -51,6 +51,15 @@ MIX_ENV=bench LIMIT=1 SCALE=5000 RANGE=10000 PARALLEL=500 mix run bench/base.exs
 
 Deploy/publish: tag push triggers Hex publish (see Workflow).
 
+### Dependency cooldown
+
+`mix.exs` sets `hex: [cooldown: "7d"]` (needs Hex >= 2.6.0; CI runs `mix local.hex --force`), so
+`mix deps.get` / `mix deps.update` ignore Hex releases published less than 7 days ago.
+Dependabot uses the same 7-day cooldown. It does not apply to installs from `mix.lock`, is
+lifted automatically for a locked release with a security advisory, and only affects this repo
+(not downstream users). Check it with `mix hex.config cooldown`. For an urgent fix, bypass it
+for one package: `HEX_COOLDOWN=0d mix deps.update <pkg>`.
+
 ## Architecture
 
 ```
