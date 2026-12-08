@@ -57,6 +57,7 @@ defmodule Hammer.Backend.Mnesia.MixProject do
     [
       {:benchee, "~> 1.2", only: :bench},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
       {:ex_doc, "~> 0.35", only: :dev},
       {:hammer, "~> 7.0"}
